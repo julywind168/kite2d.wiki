@@ -3,8 +3,8 @@ Welcome to the Fantasy wiki!
 欢迎使用Fantasy,这个是一个轻量级的 2D 游戏引擎.
 
 Fantasy的目标:
-阶段1. 基本的渲染功能 (done)
-阶段2. 简单的ui component (Button, TextField, ScrollView, ...) (doing)
+阶段1. 基本的渲染功能 (done)  
+阶段2. 简单的ui component (Button, TextField, ScrollView, ...) (doing)  
 阶段3. 基本的编辑器
 阶段4. audio + socket + http (完成此阶段后, 可以开始做 rpg demo 了)
 阶段5. 跨平台支持 (far away)
