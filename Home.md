@@ -17,7 +17,7 @@ Welcome to the Fantasy wiki!
 #### 现状
 ```
 从上面看到 这个项目还在第2阶段, 非常初级, 本人的短期目标是到第4阶段 并开始做一个小的RPG  
-虽然我的目的是RPG, 这不意味着她不是适合做其他类型的游戏(棋牌, moba ...)，做的时候就会考虑通用性  
+虽然我的目的是RPG, 这不意味着她不是适合做其他类型的游戏(棋牌, moba ...)，做的时候就会考虑通用性
 ```
 
 #### Build & Test
@@ -32,7 +32,7 @@ fan.exe(fantasy.exe) 启动时需要一个 lua 启动文件
 
 #### 设计 & 文件结构
 ```
-Fantasy 是由 c + lua 实现的，c层提供渲染接口，修改c层状态的接口 和 其他系统功能, lua 关注游戏逻辑  
+Fantasy 是由 c+lua 实现的，c层提供渲染接口，修改c层状态的接口 和 其他系统功能, lua 关注游戏逻辑
 
 一个发布版的项目结构大概类似这样:  
 -- fantasy/ (lua库，比如fantasy.camera 一般是对camera.core(luaclib-src/lcamera.c) 的封装)  
