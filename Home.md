@@ -23,7 +23,7 @@ Fantasy 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c �
 -- shader/  	(引擎用的shaders, 暂时, 以后会直接写死在c代码里)  
 -- examples/	(示例)
 -- fan.exe  	(启动程序)  
-设计: examples/xx/ 中的 main.lua 启动脚本依赖 fantasy 库, ecs库 是对fantasy库的扩展抽象 
+设计: examples/xx/ 中的 main.lua 启动脚本依赖 fantasy 库(luaclib-src 的封装), ecs库 是对fantasy库的扩展抽象 
 ```
 
 #### 关于 ECS
