@@ -16,20 +16,9 @@ Fantasy 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c �
 虽然我的目的是RPG, 这不意味着她不是适合做其他类型的游戏(棋牌, moba ...)，做的时候就会考虑通用性
 ```
 
-#### 文件结构
-```
--- fantasy/ 	(lua库，比如fantasy.camera)  
--- ecs/     	(fantasy 库上的 逻辑框架，可选)
--- shader/  	(引擎用的shaders, 暂时, 以后会直接写死在c代码里)  
--- examples/	(示例)
--- fan.exe  	(启动程序)  
-设计: examples/xx/ 中的 main.lua 启动脚本依赖 fantasy 库(luaclib-src 的封装),
-	ecs库 是对fantasy库的扩展抽象 
-```
-
 #### 关于 ECS
 ```
-虽然上面说这个是一个可选的框架, 但是后面的 ui 等等都是基于此框架开发的，所以说下我的理解和设计:
+这个是一个可选的框架, 但是后面的 ui 等等都是基于此框架开发的，所以说下我的理解和设计:
 ecs，可以创建多个世界, 每个世界可以添加多个系统处理逻辑, 后面的场景可能就对应一个world
 ecs, 可以创建实体(entity)， world.add_entity(e) 可以把实体加入世界  
 一个entity 在lua 中就是一个表  
