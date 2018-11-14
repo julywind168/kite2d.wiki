@@ -1,46 +1,32 @@
-## Fantasy (lightweight 2d game engine)
-```
-Welcome to the Fantasy wiki!
-```
+###### Welcome to the Fantasy wiki!
+Fantasy 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/Fantasy/wiki/%E5%85%B6%E4%BB%96%E5%8F%82%E8%80%83%E6%95%99%E7%A8%8B">其他参考教程</a> 中的 "Windows 上的开发环境" 部分, 如果想深入理解的可以看看 <a href="https://github.com/HYbutterfly/Fantasy/wiki/%E8%AE%BE%E8%AE%A1&%E5%AE%9E%E7%8E%B0%E7%BB%86%E8%8A%82
+">设计& 实现</a>, 使用方面 查看<a href="https://github.com/HYbutterfly/Fantasy/wiki/Api-List">Api List</a> (暂时为空)  
 
-#### 路线图
+#### 路线图 & 现状
 ```
 阶段1. 基本的渲染功能 (done)  
-阶段2. 简单的ui component (Button, TextField, ScrollView, ...) (doing)  
+阶段2. 简单的ui component (Button, Label TextField, ScrollView, ...) (doing)  
 阶段3. 基本的编辑器  
 阶段4. audio + socket + http (完成此阶段后, 可以开始做 rpg demo 了)  
 阶段5. 跨平台支持 (far away)  
 阶段6. 添加 vulkan 渲染支持 (far away)  
 阶段7. 3D (very far away)  
-```
 
-#### 现状
-```
 从上面看到 这个项目还在第2阶段, 非常初级, 本人的短期目标是到第4阶段 并开始做一个小的RPG  
 虽然我的目的是RPG, 这不意味着她不是适合做其他类型的游戏(棋牌, moba ...)，做的时候就会考虑通用性
 ```
 
 #### Build & Test
+
+
+#### 文件结构
 ```
-构建 Fantasy 非常简单, 没有第三方依赖，现在支持在 windows 上构建,安装好 msys + mingw 后,
-打开msys 切换到目录后 make 就行
-
-fan.exe(fantasy.exe) 启动时需要一个 lua 启动文件  
-比如: ./fan.exe examples/1-hello-world/main.lua  
-```
-
-
-#### 设计 & 文件结构
-```
-Fantasy 是由 c+lua 实现的，c层提供渲染接口，修改c层状态的接口 和 其他系统功能, lua 关注游戏逻辑
-
-一个发布版的项目结构大概类似这样:  
--- fantasy/ (lua库，比如fantasy.camera 一般是对camera.core(luaclib-src/lcamera.c) 的封装)  
--- ecs/     (fantasy 库上的 逻辑框架，可选)  
--- shader/  (引擎用的shaders, 暂时, 以后会直接写死在c代码里)  
--- fan.exe  (启动程序)  
--- main.lua (启动脚本)  
--- asset/   (项目资源)  
+-- fantasy/ 	(lua库，比如fantasy.camera)  
+-- ecs/     	(fantasy 库上的 逻辑框架，可选)
+-- shader/  	(引擎用的shaders, 暂时, 以后会直接写死在c代码里)  
+-- examples/	(示例)
+-- fan.exe  	(启动程序)  
+设计: examples/xx/ 中的 main.lua 启动脚本依赖 fantasy 库, ecs库 是对fantasy库的扩展抽象 
 ```
 
 #### 关于 ECS
