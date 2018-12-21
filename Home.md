@@ -1,51 +1,39 @@
-###### Welcome to the Fantasy wiki!
-Fantasy 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/Fantasy/wiki/%E5%85%B6%E4%BB%96%E5%8F%82%E8%80%83%E6%95%99%E7%A8%8B">其他参考教程</a> 中的 "Windows 上的开发环境" 部分, 如果想深入理解的可以看看 <a href="https://github.com/HYbutterfly/Fantasy/wiki/%E8%AE%BE%E8%AE%A1&%E5%AE%9E%E7%8E%B0%E7%BB%86%E8%8A%82
-">设计& 实现</a>, 使用方面 查看<a href="https://github.com/HYbutterfly/Fantasy/wiki/Api-List">Api List</a> (暂时为空)  
-
-#### 路线图 & 现状
+###### Welcome to the Kite wiki!
+### 概述
+Kite 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/kite/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA">环境搭建</a>  
+kite 是 一个 c + lua 的框架, c 负责创建窗口 和图形渲染, lua 负责游戏逻辑.
+  
+kite core 的结构  
 ```
-阶段1. 基本的渲染功能 (done)  
-阶段2. 简单的ui component (Button, Label TextField, ScrollView, ...) (doing)  
-阶段3. 基本的编辑器  
-阶段4. audio + socket + http (完成此阶段后, 可以开始做 rpg demo 了)  
-阶段5. 跨平台支持 (far away)  
-阶段6. 添加 vulkan 渲染支持 (far away)  
-阶段7. 3D (very far away)  
-
-从上面看到 这个项目还在第2阶段, 非常初级, 本人的短期目标是到第4阶段 并开始做一个小的RPG  
-虽然我的目的是RPG, 这不意味着她不是适合做其他类型的游戏(棋牌, moba ...)，做的时候就会考虑通用性
+G = {
+	kite;		// 提供 lua 回调逻辑函数 update, draw, ...
+	window;		// 游戏窗口
+	renderer;	// 渲染器, render包含一个 (program) manager, manger 管理 shader 状态, render 提供绘图接口
+}
 ```
+kite 的启动流程是这样的, 我们用 ./kite.exe gamedir 这样的方式启动  
+* 首先创建 kite 模块(lua_State), 然后加载并运行 gamedir/config.lua, 然后读取全局的 application.window 获取窗口设置信息
+* 根据window conf 创建 window 模块
+* 创建 renderer
+* 完成上述操作后, 引擎已经准备好了, 然后加载并运行 gamer/main.lua, 这一步会将 main.lua 中的 回调函数(update, draw, ...)注入到引擎, 并按顺序压入lua 栈底,然后游戏进入死循环, 不停 调用lua 中的 update, draw 回调(当需要调用update的时候, 只要压入lua_pushvalue(L, UPDATE_INDEX),再压入参数dt 调用就行), 同时我们在 window 模块中也已经设置了 鼠标,键盘事件回调
 
-#### 关于 ECS
+
+### 路线图 (main version, current is v0.0)
+v0.1:  
+* 2d 精灵/文字 渲染  
+* ecs 逻辑框架  
+* flybird demo (doing)  
+* 简单的编辑器 (doing)  
+  
+v0.2:  
+* audio module  
+* socket module
+* auto-batch  
+  
+more: <a href="https://github.com/HYbutterfly/kite/wiki/Build-Details">build details</a>
+
+### End
 ```
-这个是一个可选的框架, 但是后面的 ui 等等都是基于此框架开发的，所以说下我的理解和设计:
-ecs，可以创建多个世界, 每个世界可以添加多个系统处理逻辑, 后面的场景可能就对应一个world
-ecs, 可以创建实体(entity)， world.add_entity(e) 可以把实体加入世界  
-一个entity 在lua 中就是一个表  
-大致结构如下:
-{  
-	id = '1',  
-	name = 'hero',  
-	world = 'welcome screen',  
-	named = {},  -- 有名组件, entity.find(name) 查找组件时 优先找有名组件  
-	componets = {  
-		{type = 'sprite', x = 0, y = 0, z = 0, width = 100, height = 100, ...},  
-		{type = 'button', name = 'btn_ok', x = 0, y = 0, ...},  
-		{type = 'button', name = 'btn_close', x = 0, y = 0, ...},  
-	}
-}  
-从上面我们看到实体 除了基本信息, 主要由任意个组件(component)组成  
-entity 和 组件 都可以有元方法, 比如 entity.add(sprite) 可以给自己添加一个精灵组件  
-ecs主要代码并不多，更多细节请参考源码
-```
-
-#### End & 捐赠
-```
-因为 市面上并没有一款 小巧的, 基于Lua的, 架构良好的, 带有好用的编辑器的 2D 游戏引擎,
-所以才会想去做个项目 (造轮子也是程序员乐趣之一), 目前基本上是全职开发, 所以捐赠 (或 投资)
-对此项目相当重要, 在Fantasy仓库主页下面有捐赠二维码, 在此对已经捐赠的童鞋再次表示感谢!
-
-(my wechat/qq:707298413)
-
-先写到着把, 大家休息一下, see you ~.~
+在最后, 我有一个要求, 你如果因为这个玩具, 给我点了很多星星, 特别是扫了什么三维减一的码的话, 那我真跟你们翻脸我跟你们说, 不信你可以试试,
+你试试吧! 你最好是试试, 嘿嘿🤭 你最好是试试! 嘿嘿😁
 ```
