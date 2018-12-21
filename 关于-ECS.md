@@ -1,19 +1,66 @@
-![skynet logo](https://github.com/cloudwu/skynet/wiki/image/skynet_metro.jpg)
+在 examples 中有个 ecs 文件夹, 我尝试用她来写逻辑框架 及 UI 的构建, 目前也在根据demo的制作不断完善中。  
 
-Welcome to the skynet wiki!
+world:    
+创建一个世界(也可以说场景), 里面维护了一个 entity tree 和 若干系统
 
-欢迎使用 skynet ，这是一个轻量级的为在线游戏服务器打造的框架。但从社区 [[Community]] 的反馈结果看，它也不仅仅使用在游戏服务器领域。[[Uses]] 收集了很少一部分使用 skynet 的项目，但实际项目要多得多。欢迎你把你的项目也加到这个列表中。
+entity:  
+由若干组件组成的 table, 组件的属性都是平铺在这个table中的, 因为如此 我们不允许 entity 拥有多个同类组件, 组件的 keyname 也不能冲突, 组件中的属性不能拥有 function, userdata, 或系统资源(纹理ID等)。 用 ecs.entity()生成的实体, 重载了 '+', '-' 号 用来添加 和卸载某个组件,需要知道的是 这只是语法糖 方便代码编写, 我们完全可以手工构造一个实体, 比如手写一个 camera
+```
+local camera_entity = {
+	name = 'main_camera',
+	has = {'node', 'position', 'scale', 'rotate', 'TRANSFORM', 'CAMERA'},
+	active = true,
+	type = 'camera',
+	x = 0,
+	y = 0,
+	sx = 1,
+	sy = 1,
+	rotate = 0	
+}
+```
+我们创建了一个 实体 has表 表示她拥有哪些组件, 小写的 表示一般组件 有对应的属性, 比如 node 对应 active 和 type(图形类型), 大写的比较特殊
+它没有对应的属性, 它表了一个组件族的概念, 比如 你有了 'position', 'scale', 'rotate' 3个组件后, 就自动拥有了 'TRANSFORM' 这个组件。
+组件 对应的属性,  抽象组件 与 简单组件的关系 在 ecs.components 文件头中有定义，随便说一下 你有 'CAMERA'组件不代表你就是 camera, 而是你能成为 camera 的前提条件(只有 type = 'camera' 才能被 渲染系统识别成 camera)
 
-如果你对 skynet 毫无了解，那么可以先阅读一下 [[GettingStarted]]。由于 skynet 本身并不复杂，同时建议你阅读一下源代码。参考 [[Blogs]] 会对理解设计思路和发展历史有所帮助。还有一些同学自发编写的第三方文档 [[ThirdPartyDocument]] 供参考。
+entity tree:
+一般游戏引擎都会有节点树的概率, 用来处理嵌套的层级关系, world.entites 也是一个类似的 'entity tree', 比如下面(省略 name, has属性)
 
-[[Build]] skynet 非常简单，动手编译一个试着玩一下是个很好的开始。examples 和 test 目录下有些例子。如果你想自己动手做二次开发，你可以从理解 [[Bootstrap]] 开始，一开始不要尝试集群 [[Cluster]] 。
+```
+local main_camera = { active = true, type = 'camera', x = 0, y = 0, sx = 1, sy = 1, rotate = 0 }
+local ui_camera = { active = true, type = 'camera', x = 0, y = 0, sx = 1, sy = 1, rotate = 0 }
 
-虽然 skynet 的核心是由 C 语言编写，但如果只是简单使用 skynet ，并不要求 C 语言基础。但你需要理解 Actor 模式的工作方式，把你的业务拆分成多个服务来协同工作。Lua 是必要的开发语言，你只需要懂得 Lua 就可以使用 [[LuaAPI]] 来完成服务间的通讯协作。另外，[[Snax]] 可能会是更简单的方式。关于服务间共享数据，除了用消息传递的方式外，还可以参考 [[ShareData]] 。skynet 已提供的功能可以参考 [[APIList]] 。
+local bird = { active = true, type = 'sprite', x = 0, y = 0, sx = 1, sy = 1, rotate = 0, texname='bird.png', w=10, h=10 }
+local button = { active = true, type = 'sprite', x = 0, y = 0, sx = 1, sy = 1, rotate = 0, texname='button.png', w=10, h=10 }
 
-当然只有这些仅仅可以让 skynet 内部的服务相互协作。要做到给客户端提供服务，还需要使用 [[Socket]] API ，或者使用已经编写好的 [[GateServer]] 模板解决大量客户端接入的问题。或许你还需要为 C/S 通讯制订一套通讯协议，skynet 并没有规定这个协议，可以自由选择。当然你也可以看看 [[Sproto]] 。
 
-通过这套 [[Socket]] API以及更方便的 [[SocketChannel]]（更容易实现 socket 池和断开重连） ，可以让 skynet 异步调度外部 socket 事件。对外部独立服务的访问，最好都通过这套 API 的封装。如果外部库直接调用系统的 socket ，很可能阻塞住 skynet 的工作线程，发挥不出性能。目前 redis 和 MongoDB 都有内置的封装好的 driver 可供使用。也有社区的同学封装了 [[MySQL]] 库。
+local canvas = {
+	active = true,
+	type = 'nil',
+	x = 0,
+	y = 0,
+	sx = 1,
+	sy = 1,
+	rotate = 0
+	list = {
+		main_camera,
+		bird,
+		ui_camera,
+		button
+	}
+}
 
-如果你找不到你需要的外部组件的 skynet driver ，可以自己来编写，社区欢迎你的贡献。当然，你也可以写一个独立程序和外部组件沟通，再和 skynet 通讯。通讯协议可以自行定义，也可以使用 [[Http]] 协议。另有第三方的库可以选择[1] 支持 websocket。
+ps: list 属性 来自 group 组件, 也就是说 你如果想要一个 实体拥有子实体, 就赋予它 group 组件，现在它就是一个 enitiy group (tree)
+```
+system:  
+system 只有方法, 不含有状态, 现在的实现中 会有一些临时 upvalue, 比如 Input 中 tmppressed. 这需要慢慢考虑 会不会有问题...
 
-[1]: https://github.com/xinmingyao/skynet_web
+render system: 
+```
+使用上面的 canvas 例子, 渲染顺序是这样的
+1. root = canvas
+2. camera = main_camera
+3. draw(root, camera, sprite) 小鸟的位置 x = root.x + self.x - camera.x
+4. camera = ui_camera
+5. draw(root,camera, button)
+```
+小鸟最终显示的屏幕位置是 由小鸟所有的父实体形成的正向 transform 和 当前相机(负向transform) 和 自身的transform 所决定的
