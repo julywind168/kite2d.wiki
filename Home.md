@@ -8,7 +8,7 @@ kite core 的结构
 G = {
 	kite;		// 提供 lua 回调逻辑函数 update, draw, ...
 	window;		// 游戏窗口
-	renderer;	// 渲染器, render包含一个 manger 用来管理 sprite, text shader的切换, render 提供绘图接口
+	renderer;	// 渲染器 提供绘制接口, 她还包含一个 manger 用来管理 sprite, text shader的切换
 }
 ```
 kite 的启动流程是这样的, 我们用 ./kite.exe gamedir 这样的方式启动  
