@@ -37,3 +37,9 @@ more: <a href="https://github.com/HYbutterfly/kite/wiki/Build-Details">build det
 在最后, 我有一个要求, 你如果因为这个玩具, 给我点了很多星星, 特别是扫了什么三维减一的码的话,
 那我真跟你们翻脸我跟你们说, 不信你可以试试,你试试吧! 你最好是试试, 嘿嘿🤭 你最好是试试! 嘿嘿😁
 ```
+<img src="https://raw.githubusercontent.com/HYbutterfly/Fantasy-scorpio-donation/master/wechatpay.png" align="left" height="400" width="300">
+<img src="https://raw.githubusercontent.com/HYbutterfly/Fantasy-scorpio-donation/master/alipay.png" height="400" width="300">
+
+```
+	捐赠的同学 可以备注 ID + 留言, 这些信息将会出现在 项目页(https://github.com/HYbutterfly/kite) 的捐赠人名单中 O(∩_∩)O~
+```
