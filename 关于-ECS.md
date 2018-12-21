@@ -23,14 +23,14 @@ local camera_entity = {
 组件 对应的属性,  抽象组件 与 简单组件的关系 在 ecs.components 文件头中有定义，随便说一下 你有 'CAMERA'组件不代表你就是 camera, 而是你能成为 camera 的前提条件(只有 type = 'camera' 才能被 渲染系统识别成 camera)
 
 entity tree:
-一般游戏引擎都会有节点树的概率, 用来处理嵌套的层级关系, world.entites 也是一个类似的 'entity tree', 比如下面(省略 name, has属性)
+一般游戏引擎都会有节点树的概念, 用来处理嵌套的层级关系, world.entites 也是一个类似的 'entity tree', 比如下面(省略 name, has属性)
 
 ```
-local main_camera = { active = true, type = 'camera', x = 0, y = 0, sx = 1, sy = 1, rotate = 0 }
-local ui_camera = { active = true, type = 'camera', x = 0, y = 0, sx = 1, sy = 1, rotate = 0 }
+local main_camera = { active=true, type='camera', x=0, y=0, sx=1, sy=1, rotate=0 }
+local ui_camera =   { active=true, type='camera', x=0, y=0, sx=1, sy=1, rotate=0 }
 
-local bird = { active = true, type = 'sprite', x = 0, y = 0, sx = 1, sy = 1, rotate = 0, texname='bird.png', w=10, h=10 }
-local button = { active = true, type = 'sprite', x = 0, y = 0, sx = 1, sy = 1, rotate = 0, texname='button.png', w=10, h=10 }
+local bird=  { active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0, texname='bird.png', w=10, h=10 }
+local button={ active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0, texname='button.png', w=10, h=10 }
 
 
 local canvas = {
@@ -49,7 +49,7 @@ local canvas = {
 	}
 }
 
-ps: list 属性 来自 group 组件, 也就是说 你如果想要一个 实体拥有子实体, 就赋予它 group 组件，现在它就是一个 enitiy group (tree)
+ps: list 属性 来自 group 组件, 也就是说 你如果想要一个 实体拥有子实体, 就赋予它 group 组件
 ```
 system:  
 system 只有方法, 不含有状态, 现在的实现中 会有一些临时 upvalue, 比如 Input 中 tmppressed. 这需要慢慢考虑 会不会有问题...
