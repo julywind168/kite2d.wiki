@@ -1,4 +1,6 @@
+![kite logo](https://github.com/HYbutterfly/kite/wiki/image/kite_logo.png)
 ###### Welcome to the Kite wiki!
+
 ### 概述
 Kite 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/kite/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA">环境搭建</a>, kite 是 一个 c+lua 的框架, c 负责创建窗口 和图形渲染, lua 负责游戏逻辑.
   
