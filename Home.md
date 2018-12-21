@@ -8,7 +8,7 @@ kite core 的结构
 G = {
 	kite;		// 提供 lua 回调逻辑函数 update, draw, ...
 	window;		// 游戏窗口
-	renderer;	// 渲染器, render包含一个 (program) manager, manger 管理 shader 状态, render 提供绘图接口
+	renderer;	// 渲染器, render包含一个 manger 用来管理 sprite, text shader的切换, render 提供绘图接口
 }
 ```
 kite 的启动流程是这样的, 我们用 ./kite.exe gamedir 这样的方式启动  
@@ -34,6 +34,6 @@ more: <a href="https://github.com/HYbutterfly/kite/wiki/Build-Details">build det
 
 ### End
 ```
-在最后, 我有一个要求, 你如果因为这个玩具, 给我点了很多星星, 特别是扫了什么三维减一的码的话, 那我真跟你们翻脸我跟你们说, 不信你可以试试,
-你试试吧! 你最好是试试, 嘿嘿🤭 你最好是试试! 嘿嘿😁
+在最后, 我有一个要求, 你如果因为这个玩具, 给我点了很多星星, 特别是扫了什么三维减一的码的话,
+那我真跟你们翻脸我跟你们说, 不信你可以试试,你试试吧! 你最好是试试, 嘿嘿🤭 你最好是试试! 嘿嘿😁
 ```
