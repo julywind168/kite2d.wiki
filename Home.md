@@ -1,7 +1,6 @@
 ###### Welcome to the Kite wiki!
 ### 概述
-Kite 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/kite/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA">环境搭建</a>  
-kite 是 一个 c + lua 的框架, c 负责创建窗口 和图形渲染, lua 负责游戏逻辑.
+Kite 是一个轻量级的为2d游戏设计的引擎框架, 目前 核心c 代码 也就1000行左右, 非常简单, 构建可以 查看 <a href="https://github.com/HYbutterfly/kite/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA">环境搭建</a>, kite 是 一个 c+lua 的框架, c 负责创建窗口 和图形渲染, lua 负责游戏逻辑.
   
 kite core 的结构  
 ```
@@ -41,5 +40,6 @@ more: <a href="https://github.com/HYbutterfly/kite/wiki/Build-Details">build det
 <img src="https://raw.githubusercontent.com/HYbutterfly/Fantasy-scorpio-donation/master/alipay.png" height="400" width="300">
 
 ```
-	捐赠的同学 可以备注 ID + 留言, 这些信息将会出现在 项目页(https://github.com/HYbutterfly/kite) 的捐赠人名单中 O(∩_∩)O~
+捐赠的同学 可以备注 ID + 留言, 这些信息将会出现在 项目页(https://github.com/HYbutterfly/kite)
+的捐赠人名单中 O(∩_∩)O~
 ```
