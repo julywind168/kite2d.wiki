@@ -29,10 +29,10 @@ entity tree:
 local main_camera = { active=true, type='camera', x=0, y=0, sx=1, sy=1, rotate=0 }
 local ui_camera =   { active=true, type='camera', x=0, y=0, sx=1, sy=1, rotate=0 }
 
-local bird={ active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0,texname='bird.png',
-			 w=10, h=10}
-local button= { active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0,texname='button.png',
-			w=10, h=10 }
+local bird={ active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0,
+             texname='bird.png', w=10, h=10}
+local button= { active=true, type='sprite', x=0, y=0, sx=1, sy=1, rotate=0,
+                texname='button.png', w=10, h=10 }
 
 
 local canvas = {
