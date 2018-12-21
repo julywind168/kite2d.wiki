@@ -4,7 +4,7 @@
 
 graphics.texture(texname)
 ```
-local tex = graphics.texture('examples/assert/bg.jpg')
+local tex = graphics.texture('assert/bg.jpg')
 
 将会加载图片, 生成纹理ID, 如果已经加载过,则用现成的
 tex: {
@@ -16,7 +16,7 @@ tex: {
 
 graphics.draw(texname, x, y, ax, ay, rotate, color, w, h, texcoord)
 ```
-graphics.draw('examples/assert/bg.jpg', 400, 300, 0.5, 0.5, 0, 0, 800, 600, {0,1, 0,0, 1,0, 1,1})
+graphics.draw('assert/bg.jpg', 400, 300, 0.5, 0.5, 0, 0, 800, 600, {0,1, 0,0, 1,0, 1,1})
 这将会在 点(400, 300)(如果窗口是800*600, 这点就是中心) 画一张 800*600 大小的背景图
 
 ps: 屏幕坐标 左下角为(0, 0)
