@@ -1,5 +1,3 @@
-###### Api List
-
 ### kite.graphics
 
 graphics.texture(texname)
@@ -19,8 +17,8 @@ graphics.draw(texname, x, y, ax, ay, rotate, color, w, h, texcoord)
 graphics.draw('assert/bg.jpg', 400, 300, 0.5, 0.5, 0, 0, 800, 600, {0,1, 0,0, 1,0, 1,1})
 这将会在 点(400, 300)(如果窗口是800*600, 这点就是中心) 画一张 800*600 大小的背景图
 
-ps: 屏幕坐标 左下角为(0, 0)
-ps: 纹理坐标 表示 左上角 逆时针顺序的 UV坐标, 即(0, 1)左上角 (0,0)左下角 (1, 0)右下角 (1, 1)右上角  
+ps: 屏幕坐标系 左下角为(0, 0)
+ps: texcoord 表示 左上角逆时针顺序的 纹理坐标, 即(0,1)左上角 (0,0)左下角 (1,0)右下角 (1,1)右上角
 ```
 
 graphics.print(text, size, x, y, color, ax, ay, rotate, fontname, only_width)
