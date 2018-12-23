@@ -24,8 +24,8 @@ kite 的启动流程是这样的, 我们用 ./kite.exe gamedir 这样的方式�
 v0.1:  
 * 2d 精灵/文字 渲染  
 * ecs 逻辑框架  
-* flybird demo (doing)  
-* 简单的编辑器 (doing)  
+* flybird demo  
+* 简单的编辑器
   
 v0.2:  
 * audio module  
