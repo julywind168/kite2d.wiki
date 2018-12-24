@@ -8,7 +8,9 @@ hello world
 #### v0.02
 ```
 ecs 逻辑框架, 不断完善中...
-button, label(可描边), textfield(输入框)
+
+ui: button, label(可描边), textfield(输入框)
+
 flybird demo
 	点击按钮 开始游戏
 	按 up 键, 使小鸟向上飞
@@ -27,9 +29,14 @@ editor demo
 	ctrl + z: 拖拽放开鼠标后, ctrl+z 可以撤销操作
 
 	用鼠标按住物体, 同时 按 w/a/s/d 可以让物体 跟随视野移动
+
+抖动消除:
+	运动中的小鸟 尤其是昵称会有明显的闪烁, 在把 position (x, y), math.floor 一下, 再去绘制, 可以解决 
 ```
 #### v0.03
 ```
-auto-bacth (doing)
-a rpg demo (doing)
+添加了 kite.drawcall 这个 api, Debug 系统, 已经加入了 drawcall 的显示
+auto-batch (do)
+
+a rpg demo (todo)
 ```
