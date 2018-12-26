@@ -20,20 +20,6 @@ kite 的启动流程是这样的, 我们用 ./kite.exe gamedir 这样的方式�
 * 完成上述操作后, 引擎已经准备好了, 然后加载并运行 gamer/main.lua, 这一步会将 main.lua 中的 回调函数(update, draw, ...)注入到引擎, 并按顺序压入lua 栈底,然后游戏进入死循环, 不停 调用lua 中的 update, draw 回调(当需要调用update的时候, 只要压入lua_pushvalue(L, UPDATE_INDEX),再压入参数dt 调用就行), 同时我们在 window 模块中也已经设置了 鼠标,键盘事件回调
 
 
-### 路线图 (main version, current is v0.0)
-v0.1:  
-* 2d 精灵/文字 渲染  
-* ecs 逻辑框架  
-* flybird demo  
-* 简单的编辑器
-  
-v0.2:  
-* audio module  
-* socket module
-* auto-batch  
-  
-more: <a href="https://github.com/HYbutterfly/kite/wiki/Build-Details">build details</a>
-
 ### End
 ```
 在最后, 我有一个要求, 你如果因为这个玩具, 给我点了很多星星, 特别是扫了什么三维减一的码的话,
