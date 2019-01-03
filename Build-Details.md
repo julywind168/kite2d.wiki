@@ -40,3 +40,8 @@ auto-batch (do)
 
 a rpg demo (todo)
 ```
+#### v0.04 (0.0 final version)
+```
+这个版本加了 timer, 场景切换(in 2019), 修复了 auto-batch 的 bug 等等
+但也是 时候再进行一次重构了, 初步想法是 渲染层: 自定义shader, 根据 html(div), css 的思想做一套ui框架, ecs 的重构, ...
+```
